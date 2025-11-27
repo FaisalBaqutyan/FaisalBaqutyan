@@ -1,0 +1,24 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: editorial_workflow
+
+# This is where the uploaded image files will be saved in your repo
+media_folder: "public/assets/img" 
+# This is the public path your React app will use to display the image
+public_folder: "/assets/img"
+
+collections:
+  - name: "photos"
+    label: "Portfolio Images (CMS)"
+    # This is where the data file (e.g., Markdown or JSON) for each photo will be saved
+    folder: "src/data/photos" 
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Image Title", name: "title", widget: "string"}
+      - {label: "Photo File", name: "image", widget: "image", required: true}
+      - {label: "Category", name: "category", widget: "select", options: ["Blue Style", "Nostalgic", "Film", "Other"], default: "Blue Style"}
+      - {label: "Description", name: "description", widget: "markdown", required: false}
+      - {label: "Date", name: "date", widget: "datetime", default: "", required: false}
